@@ -1,0 +1,21 @@
+stages:
+  - build
+
+docker_build_job:
+  stage: build
+
+  image: docker
+
+  services:
+    - docker:dind
+
+  script:
+    - docker build -t python-app:v1 .
+
+    - docker images
+
+    - docker tag python-app:v1 <studentname>/python-app:v1
+
+    - docker login -u <studentname> -p <dockerhub-password-or-token>
+
+    - docker push <studentname>/python-app:v1
